@@ -13,21 +13,22 @@ func _on_physics_process(_delta : float) -> void:
 
 
 func _on_next_transitions() -> void:
-	pass
+	if !animated_sprite_2d.is_playing():
+		transition.emit("Idle")
 
 
 func _on_enter() -> void:
 	if player.player_direction == Vector2.UP:
 		animated_sprite_2d.play("chopping_back")
-	if player.player_direction == Vector2.RIGHT:
+	elif player.player_direction == Vector2.RIGHT:
 		animated_sprite_2d.play("chopping_right")
-	if player.player_direction == Vector2.DOWN:
+	elif player.player_direction == Vector2.DOWN:
 		animated_sprite_2d.play("chopping_front")
-	if player.player_direction == Vector2.LEFT:
+	elif player.player_direction == Vector2.LEFT:
 		animated_sprite_2d.play("chopping_left")
 	else:
 		animated_sprite_2d.play("chopping_front")
 
 
 func _on_exit() -> void:
-	pass
+	animated_sprite_2d.stop()
